@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Application Tracker</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 15px; }
+        form { display: grid; gap: 10px; margin-bottom: 30px; }
+        input, select, textarea { padding: 8px; font-size: 14px; }
+        button { padding: 10px; background: #2563eb; color: white; border: none; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #f3f4f6; }
+    </style>
+</head>
+<body>
+    <h1>Job Application Tracker</h1>
+
+    <h2>Add Application</h2>
+    <form method="POST" action="/add">
+        <input type="text" name="company" placeholder="Company" required>
+        <input type="text" name="role" placeholder="Role" required>
+        <input type="date" name="date_applied" required>
+        <select name="status">
+            <option>Applied</option>
+            <option>Interview</option>
+            <option>Offer</option>
+            <option>Rejected</option>
+        </select>
+        <textarea name="notes" placeholder="Notes (optional)"></textarea>
+        <button type="submit">Add</button>
+    </form>
+
+    <h2>My Applications</h2>
+    <table>
+        <tr>
+            <th>Company</th><th>Role</th><th>Date</th><th>Status</th><th>Notes</th>
+        </tr>
+        {% for job in jobs %}
+        <tr>
+            <td>{{ job["company"] }}</td>
+            <td>{{ job["role"] }}</td>
+            <td>{{ job["date_applied"] }}</td>
+            <td>{{ job["status"] }}</td>
+            <td>{{ job["notes"] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
