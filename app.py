@@ -53,6 +53,38 @@ def add():
     return redirect("/")
 
 
+@app.route("/delete/<int:job_id>", methods=["POST"])
+def delete(job_id):
+    conn = get_db()
+    conn.execute("DELETE FROM jobs WHERE id = ?", (job_id,))
+    conn.commit()
+    conn.close()
+    return redirect("/")
+
+
+@app.route("/edit/<int:job_id>", methods=["GET", "POST"])
+def edit(job_id):
+    conn = get_db()
+    if request.method == "POST":
+        conn.execute(
+            "UPDATE jobs SET company=?, role=?, date_applied=?, status=?, notes=? WHERE id=?",
+            (
+                request.form["company"],
+                request.form["role"],
+                request.form["date_applied"],
+                request.form["status"],
+                request.form["notes"],
+                job_id,
+            ),
+        )
+        conn.commit()
+        conn.close()
+        return redirect("/")
+    job = conn.execute("SELECT * FROM jobs WHERE id = ?", (job_id,)).fetchone()
+    conn.close()
+    return render_template("edit.html", job=job)
+
+
 if __name__ == "__main__":
     init_db()
     app.run(debug=True)

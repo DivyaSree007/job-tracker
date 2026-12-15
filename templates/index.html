@@ -4,7 +4,7 @@
     <title>Job Application Tracker</title>
     <style>
         body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 15px; }
-        form { display: grid; gap: 10px; margin-bottom: 30px; }
+        form.add-form { display: grid; gap: 10px; margin-bottom: 30px; }
         input, select, textarea { padding: 8px; font-size: 14px; }
         button { padding: 10px; background: #2563eb; color: white; border: none; cursor: pointer; }
         table { width: 100%; border-collapse: collapse; }
@@ -16,7 +16,7 @@
     <h1>Job Application Tracker</h1>
 
     <h2>Add Application</h2>
-    <form method="POST" action="/add">
+    <form class="add-form" method="POST" action="/add">
         <input type="text" name="company" placeholder="Company" required>
         <input type="text" name="role" placeholder="Role" required>
         <input type="date" name="date_applied" required>
@@ -33,7 +33,12 @@
     <h2>My Applications</h2>
     <table>
         <tr>
-            <th>Company</th><th>Role</th><th>Date</th><th>Status</th><th>Notes</th>
+            <th>Company</th>
+            <th>Role</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Notes</th>
+            <th>Actions</th>
         </tr>
         {% for job in jobs %}
         <tr>
@@ -42,6 +47,13 @@
             <td>{{ job["date_applied"] }}</td>
             <td>{{ job["status"] }}</td>
             <td>{{ job["notes"] }}</td>
+            <td>
+                <a href="/edit/{{ job['id'] }}">Edit</a>
+                <form method="POST" action="/delete/{{ job['id'] }}" style="display:inline; margin:0;"
+                      onsubmit="return confirm('Delete this application?');">
+                    <button type="submit" style="background:#dc2626; padding:4px 8px;">Delete</button>
+                </form>
+            </td>
         </tr>
         {% endfor %}
     </table>
