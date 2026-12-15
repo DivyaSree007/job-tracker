@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Application</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 15px; }
+        form { display: grid; gap: 10px; }
+        input, select, textarea { padding: 8px; font-size: 14px; }
+        button { padding: 10px; background: #2563eb; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Edit Application</h1>
+    <form method="POST">
+        <input type="text" name="company" value="{{ job['company'] }}" required>
+        <input type="text" name="role" value="{{ job['role'] }}" required>
+        <input type="date" name="date_applied" value="{{ job['date_applied'] }}" required>
+        <select name="status">
+            {% for s in ["Applied", "Interview", "Offer", "Rejected"] %}
+            <option {% if job['status'] == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+        <textarea name="notes">{{ job['notes'] or '' }}</textarea>
+        <button type="submit">Save Changes</button>
+    </form>
+    <p><a href="/">Back to list</a></p>
+</body>
+</html>
