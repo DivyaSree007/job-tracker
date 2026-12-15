@@ -10,10 +10,22 @@
         table { width: 100%; border-collapse: collapse; }
         th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
         th { background: #f3f4f6; }
+        .dashboard { display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap; }
+        .card { flex: 1; min-width: 120px; padding: 15px; background: #f3f4f6; border-radius: 8px; text-align: center; }
+        .card .num { font-size: 28px; font-weight: bold; }
+        .filter-form { display: flex; gap: 10px; margin-bottom: 15px; }
+        .filter-form input { flex: 1; }
     </style>
 </head>
 <body>
     <h1>Job Application Tracker</h1>
+
+    <div class="dashboard">
+        <div class="card"><div class="num">{{ total }}</div>Total</div>
+        {% for s in statuses %}
+        <div class="card"><div class="num">{{ counts[s] }}</div>{{ s }}</div>
+        {% endfor %}
+    </div>
 
     <h2>Add Application</h2>
     <form class="add-form" method="POST" action="/add">
@@ -21,16 +33,27 @@
         <input type="text" name="role" placeholder="Role" required>
         <input type="date" name="date_applied" required>
         <select name="status">
-            <option>Applied</option>
-            <option>Interview</option>
-            <option>Offer</option>
-            <option>Rejected</option>
+            {% for s in statuses %}
+            <option>{{ s }}</option>
+            {% endfor %}
         </select>
         <textarea name="notes" placeholder="Notes (optional)"></textarea>
         <button type="submit">Add</button>
     </form>
 
     <h2>My Applications</h2>
+    <form class="filter-form" method="GET" action="/">
+        <input type="text" name="search" placeholder="Search company or role" value="{{ search }}">
+        <select name="status">
+            <option value="">All statuses</option>
+            {% for s in statuses %}
+            <option value="{{ s }}" {% if selected_status == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Filter</button>
+        <a href="/" style="align-self:center;">Clear</a>
+    </form>
+
     <table>
         <tr>
             <th>Company</th>
@@ -55,6 +78,8 @@
                 </form>
             </td>
         </tr>
+        {% else %}
+        <tr><td colspan="6">No applications found.</td></tr>
         {% endfor %}
     </table>
 </body>

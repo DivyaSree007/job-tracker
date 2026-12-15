@@ -3,6 +3,7 @@ from flask import Flask, render_template, request, redirect
 
 app = Flask(__name__)
 DATABASE = "jobs.db"
+STATUSES = ["Applied", "Interview", "Offer", "Rejected"]
 
 
 def get_db():
@@ -29,10 +30,37 @@ def init_db():
 
 @app.route("/")
 def home():
+    status = request.args.get("status", "")
+    search = request.args.get("search", "").strip()
+
+    query = "SELECT * FROM jobs WHERE 1=1"
+    params = []
+    if status in STATUSES:
+        query += " AND status = ?"
+        params.append(status)
+    if search:
+        query += " AND (company LIKE ? OR role LIKE ?)"
+        params.extend([f"%{search}%", f"%{search}%"])
+    query += " ORDER BY id DESC"
+
     conn = get_db()
-    jobs = conn.execute("SELECT * FROM jobs ORDER BY id DESC").fetchall()
+    jobs = conn.execute(query, params).fetchall()
+
+    counts = {s: 0 for s in STATUSES}
+    for row in conn.execute("SELECT status, COUNT(*) AS c FROM jobs GROUP BY status"):
+        counts[row["status"]] = row["c"]
+    total = sum(counts.values())
     conn.close()
-    return render_template("index.html", jobs=jobs)
+
+    return render_template(
+        "index.html",
+        jobs=jobs,
+        counts=counts,
+        total=total,
+        statuses=STATUSES,
+        selected_status=status,
+        search=search,
+    )
 
 
 @app.route("/add", methods=["POST"])
