@@ -113,6 +113,7 @@ def edit(job_id):
     return render_template("edit.html", job=job)
 
 
+init_db()
+
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)
