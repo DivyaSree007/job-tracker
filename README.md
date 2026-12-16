@@ -26,7 +26,7 @@ A web app to track job applications, built with Python and Flask. Add applicatio
 ## How to Run Locally
 
 1. Clone the repository:
-   ``
+   ```
    git clone https://github.com/DivyaSree007/job-tracker.git
    cd job-tracker
    ```
