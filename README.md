@@ -9,7 +9,8 @@ A web app to track job applications, built with Python and Flask. Add applicatio
 - Dashboard with live counts for each status
 - Search by company or role
 - Filter by status
-
+- User registration and login (passwords stored as hashes)
+- Each user sees only their own applications
 ## Tech Stack
 
 - **Backend:** Python, Flask
