@@ -59,5 +59,5 @@ A web app to track job applications, built with Python and Flask. Add applicatio
 - User login and authentication
 - Charts for application trends
 - Email reminders for follow-ups
-#NOTE:
+## NOTE:
 - Demo on a free tier, data resets on restart. Register a new account to try it."
